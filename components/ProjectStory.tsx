@@ -1,33 +1,5 @@
 import type { ProjectStory as ProjectStoryData } from "@/lib/data";
 
-const PLACEHOLDER = /(\[Daniel:[^\]]+\])/g;
-
-function StoryText({ text }: { text: string }) {
-  const parts = text.split(PLACEHOLDER);
-  const hasPlaceholder = parts.some((part) => part.startsWith("[Daniel:"));
-
-  if (!hasPlaceholder) {
-    return <>{text}</>;
-  }
-
-  return (
-    <>
-      {parts.map((part, index) =>
-        part.startsWith("[Daniel:") ? (
-          <span
-            key={index}
-            className="inline rounded-md border border-dashed border-border bg-muted/30 px-1.5 py-0.5 text-[0.95em] text-muted"
-          >
-            {part}
-          </span>
-        ) : (
-          <span key={index}>{part}</span>
-        ),
-      )}
-    </>
-  );
-}
-
 export function ProjectStory({ story }: { story: ProjectStoryData }) {
   return (
     <section
@@ -54,9 +26,7 @@ export function ProjectStory({ story }: { story: ProjectStoryData }) {
           </h3>
           <div className="space-y-5 text-base leading-relaxed text-foreground/90 sm:text-lg">
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>
-                <StoryText text={paragraph} />
-              </p>
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
