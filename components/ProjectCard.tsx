@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/data";
+import { ProjectTile } from "./ProjectTile";
 import { Reveal } from "./Reveal";
 
 export function ProjectCard({
@@ -15,7 +16,9 @@ export function ProjectCard({
   priority?: boolean;
 }) {
   const detailHref = `/projects/${project.slug}`;
-  const titleHref = project.liveUrl || project.href;
+  // Prefer an external demo/repo for the title; otherwise fall back to the
+  // detail page so a card never links to a dead URL.
+  const externalHref = project.liveUrl || project.githubUrl;
 
   return (
     <Reveal delay={delay} className="h-full">
@@ -25,25 +28,38 @@ export function ProjectCard({
           className="relative aspect-[16/10] shrink-0 overflow-hidden bg-muted/20"
           aria-label={`${project.title} details`}
         >
-          <Image
-            src={project.image}
-            alt={`${project.title} preview`}
-            fill
-            priority={priority}
-            sizes="(max-width: 640px) 100vw, 320px"
-            className="object-cover object-top grayscale transition duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title} preview`}
+              fill
+              priority={priority}
+              sizes="(max-width: 640px) 100vw, 320px"
+              className="object-cover object-top grayscale transition duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+            />
+          ) : (
+            <ProjectTile title={project.title} />
+          )}
         </Link>
         <div className="flex min-h-[8.5rem] flex-1 flex-col justify-between border-t border-border p-4 sm:min-h-[9rem] sm:p-5">
           <div>
-            <a
-              href={titleHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-1.5 inline-block text-base font-semibold break-words transition-colors hover:text-foreground/70"
-            >
-              {project.title}
-            </a>
+            {externalHref ? (
+              <a
+                href={externalHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-1.5 inline-block text-base font-semibold break-words transition-colors hover:text-foreground/70"
+              >
+                {project.title}
+              </a>
+            ) : (
+              <Link
+                href={detailHref}
+                className="mb-1.5 inline-block text-base font-semibold break-words transition-colors hover:text-foreground/70"
+              >
+                {project.title}
+              </Link>
+            )}
             <Link href={detailHref} className="block">
               <p className="text-sm leading-relaxed text-muted break-words">{project.description}</p>
             </Link>
