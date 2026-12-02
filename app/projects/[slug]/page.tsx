@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ProjectTile } from "@/components/ProjectTile";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getProject, projects } from "@/lib/data";
+import { getProject, projects, site } from "@/lib/data";
 
 export function generateStaticParams() {
   return projects.items.map((p) => ({ slug: p.slug }));
@@ -25,16 +25,17 @@ export async function generateMetadata({
     alternates: { canonical: path },
     openGraph: {
       type: "website",
+      siteName: site.name,
       url: path,
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      ...(project.image ? { images: [{ url: project.image }] } : {}),
+      images: [{ url: project.image ?? "/opengraph-image" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      ...(project.image ? { images: [project.image] } : {}),
+      images: [project.image ?? "/opengraph-image"],
     },
   };
 }
