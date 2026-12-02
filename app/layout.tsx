@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { site } from "@/lib/data";
+import { site, siteUrl } from "@/lib/data";
 import "./globals.css";
 
 // One variable font file (latin only) covers every weight used on the site.
@@ -15,30 +15,25 @@ const jetbrainsMono = JetBrains_Mono({
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://danielkombou.dev";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Daniel Kombou",
-    template: "%s · Daniel Kombou",
+    default: `${site.name} · ${site.jobTitle}`,
+    template: `%s · ${site.name}`,
   },
-  description: "Software Engineer · Full-Stack · AI & EdTech Builder",
-  alternates: {
-    canonical: "/",
-  },
+  description: site.description,
+  // Canonical URLs are set per page (a layout-level "/" would point every page at the homepage).
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
     siteName: site.name,
-    title: "Daniel Kombou",
-    description: "Software Engineer · Full-Stack · AI & EdTech Builder",
+    title: `${site.name} · ${site.jobTitle}`,
+    description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Kombou",
-    description: "Software Engineer · Full-Stack · AI & EdTech Builder",
+    title: `${site.name} · ${site.jobTitle}`,
+    description: site.description,
   },
   icons: {
     icon: [
