@@ -283,7 +283,13 @@ function columnZigzag(rows: number[][]): number[] {
   return path;
 }
 
-/** TechTrace Grid — column crawl + fresh-start reveal. */
+/**
+ * Survives remounts (client navigation, theme toggle, re-renders).
+ * Resets only when the JS module is reloaded, i.e. a full page refresh.
+ */
+let walkPlayedThisPage = false;
+
+/** TechTrace Grid — column crawl, played once per page load. */
 export function StackIcons({ items }: { items: StackItem[] }) {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -293,7 +299,6 @@ export function StackIcons({ items }: { items: StackItem[] }) {
   const drawnForLeg = useRef<number | null>(null);
   const pathRef = useRef<number[]>([]);
   const cursorRef = useRef(0);
-  const firstPassRef = useRef(true);
   const seededRef = useRef(false);
   const [points, setPoints] = useState<Point[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -302,15 +307,15 @@ export function StackIcons({ items }: { items: StackItem[] }) {
   const [leg, setLeg] = useState(0);
   const [arrived, setArrived] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
-  const [firstPass, setFirstPass] = useState(true);
+  const [done, setDone] = useState(() => walkPlayedThisPage);
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
 
   const n = items.length;
   const from = points[fromIdx];
   const to = points[toIdx];
-  const tracing = !reduce && inView && !paused && ready && n > 1 && from && to && fromIdx !== toIdx;
+  const isStatic = done || !!reduce;
+  const tracing = !isStatic && !paused && ready && n > 1 && from && to && fromIdx !== toIdx;
 
   const reveal = useCallback((idx: number) => {
     setRevealed((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
@@ -349,39 +354,21 @@ export function StackIcons({ items }: { items: StackItem[] }) {
 
   // Build column path once; keep indices on resize, refresh geometry only.
   useEffect(() => {
+    if (isStatic) return;
     if (points.length < 2) return;
     const path = columnZigzag(clusterRows(points));
     if (path.length < 2) return;
     pathRef.current = path;
     if (seededRef.current) return;
     seededRef.current = true;
+    walkPlayedThisPage = true;
     cursorRef.current = 0;
     setFromIdx(path[0]);
     setToIdx(path[1]);
     setReady(true);
     reveal(path[0]);
     setLeg((l) => l + 1);
-  }, [points, reveal]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 },
-    );
-    io.observe(root);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    setArrived(false);
-    drawnForLeg.current = null;
-    if (holdTimer.current) {
-      clearTimeout(holdTimer.current);
-      holdTimer.current = null;
-    }
-  }, [leg]);
+  }, [points, reveal, isStatic]);
 
   useEffect(() => {
     return () => {
@@ -389,26 +376,40 @@ export function StackIcons({ items }: { items: StackItem[] }) {
     };
   }, []);
 
+  function beginLeg(nextFrom: number, nextTo: number) {
+    if (holdTimer.current) {
+      clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    }
+    drawnForLeg.current = null;
+    setArrived(false);
+    setFromIdx(nextFrom);
+    setToIdx(nextTo);
+    setLeg((l) => l + 1);
+  }
+
+  function finishWalk() {
+    walkPlayedThisPage = true;
+    if (holdTimer.current) {
+      clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    }
+    setArrived(false);
+    setRevealed((prev) => {
+      const all: Record<number, boolean> = { ...prev };
+      for (let i = 0; i < n; i++) all[i] = true;
+      return all;
+    });
+    setDone(true);
+  }
+
   function advanceWalk() {
     const path = pathRef.current;
     if (path.length < 2) return;
 
     const nextCursor = cursorRef.current + 1;
-    // Finished the route — soft loop to start (no long wrap line).
     if (nextCursor >= path.length - 1) {
-      if (firstPassRef.current) {
-        firstPassRef.current = false;
-        setFirstPass(false);
-        setRevealed((prev) => {
-          const all: Record<number, boolean> = { ...prev };
-          for (let i = 0; i < n; i++) all[i] = true;
-          return all;
-        });
-      }
-      cursorRef.current = 0;
-      setFromIdx(path[0]);
-      setToIdx(path[1]);
-      setLeg((l) => l + 1);
+      finishWalk();
       return;
     }
 
@@ -416,13 +417,11 @@ export function StackIcons({ items }: { items: StackItem[] }) {
     const next = path[nextCursor + 1];
     cursorRef.current = nextCursor;
     reveal(landed);
-    setFromIdx(landed);
-    setToIdx(next);
-    setLeg((l) => l + 1);
+    beginLeg(landed, next);
   }
 
   function onSegmentDrawn() {
-    if (drawnForLeg.current === leg || paused || reduce || !inView) return;
+    if (isStatic || drawnForLeg.current === leg || paused || reduce) return;
     drawnForLeg.current = leg;
     setArrived(true);
     reveal(toIdx);
@@ -437,7 +436,9 @@ export function StackIcons({ items }: { items: StackItem[] }) {
       <ul
         ref={listRef}
         className="relative flex w-full flex-wrap justify-center gap-x-4 gap-y-8 overflow-x-clip py-2 sm:gap-x-7 sm:gap-y-10"
-        onMouseLeave={() => setPaused(false)}
+        onMouseLeave={() => {
+          if (!isStatic) setPaused(false);
+        }}
       >
         {size.w > 0 && tracing && segmentD && (
           <svg
@@ -489,7 +490,7 @@ export function StackIcons({ items }: { items: StackItem[] }) {
           const lift = (i % 3) * 8 - 8;
           const isActive = planting && i === toIdx;
           const isPlanted = tracing && !paused && i === fromIdx;
-          const isShown = !firstPass || !!revealed[i] || reduce;
+          const isShown = isStatic || !!revealed[i];
 
           return (
             <li
@@ -500,6 +501,7 @@ export function StackIcons({ items }: { items: StackItem[] }) {
               className="stack-icon group relative z-10"
               style={{ transform: `translateY(${lift}px) rotate(${tilt}deg)` }}
               onMouseEnter={() => {
+                if (isStatic) return;
                 setPaused(true);
                 setArrived(false);
                 drawnForLeg.current = null;
