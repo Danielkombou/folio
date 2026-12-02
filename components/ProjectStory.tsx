@@ -33,7 +33,7 @@ export function ProjectStory({ story }: { story: ProjectStoryData }) {
     <section
       id="case-study"
       aria-labelledby="case-study-heading"
-      className="space-y-8"
+      className="scroll-mt-28 space-y-8"
     >
       <div className="space-y-3">
         <p className="text-xs font-medium uppercase tracking-wider text-muted">
