@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { resumeData, site } from "@/lib/data";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Resume",
   description: "Resume and experience for Daniel Kombou.",
+  alternates: { canonical: "/resume" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Resume · Daniel Kombou",
+    description: "Resume and experience for Daniel Kombou.",
+    url: "/resume",
+  },
 };
 
 export default function ResumePage() {
