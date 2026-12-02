@@ -18,19 +18,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project" };
+  const path = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.description,
+    alternates: { canonical: path },
     openGraph: {
+      type: "website",
+      url: path,
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      images: [{ url: project.image }],
+      ...(project.image ? { images: [{ url: project.image }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      images: [project.image],
+      ...(project.image ? { images: [project.image] } : {}),
     },
   };
 }
