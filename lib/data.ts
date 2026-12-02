@@ -90,7 +90,7 @@ export const projects = {
       description: "Smart attendance tracking for modern teams and organizations.",
       longDescription: "AttendX is a smart attendance tracking platform designed for modern teams and organizations. It simplifies checking in, tracking hours, and managing presence without burying teams in complicated setup.",
       liveUrl: "https://attend-tichub.vercel.app/",
-      githubUrl: "https://github.com/Danielkombou",
+      githubUrl: "https://github.com/Danielkombou/qr-attendance-system",
       image: "/projects/attendx.webp",
       tags: ["Next.js", "TypeScript", "Tailwind"],
       features: [
