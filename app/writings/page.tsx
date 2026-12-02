@@ -1,11 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
-import { writings, formatDate } from "@/lib/data";
+import { site, writings, formatDate } from "@/lib/data";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Writings",
   description: "Notes on engineering, mentoring, and clarity.",
+  alternates: { canonical: "/writings" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Writings · Daniel Kombou",
+    description: "Notes on engineering, mentoring, and clarity.",
+    url: "/writings",
+    images: ["/opengraph-image"],
+  },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function WritingsPage() {

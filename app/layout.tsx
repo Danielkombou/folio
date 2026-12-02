@@ -1,48 +1,39 @@
 import type { Metadata } from "next";
-import { Caveat, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { site } from "@/lib/data";
+import { site, siteUrl } from "@/lib/data";
 import "./globals.css";
 
+// One variable font file (latin only) covers every weight used on the site.
+// The fallback stack + automatic size-adjust keep the swap from shifting layout.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
   preload: true,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500"],
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://danielkombou.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Daniel Kombou",
-    template: "%s · Daniel Kombou",
+    default: `${site.name} · ${site.jobTitle}`,
+    template: `%s · ${site.name}`,
   },
-  description: "Software Engineer · Full-Stack · AI & EdTech Builder",
-  alternates: {
-    canonical: "/",
-  },
+  description: site.description,
+  // Canonical URLs are set per page (a layout-level "/" would point every page at the homepage).
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
     siteName: site.name,
-    title: "Daniel Kombou",
-    description: "Software Engineer · Full-Stack · AI & EdTech Builder",
+    title: `${site.name} · ${site.jobTitle}`,
+    description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Kombou",
-    description: "Software Engineer · Full-Stack · AI & EdTech Builder",
+    title: `${site.name} · ${site.jobTitle}`,
+    description: site.description,
   },
   icons: {
     icon: [
@@ -72,7 +63,9 @@ const jsonLd = {
   name: site.name,
   url: siteUrl,
   email: site.email,
-  jobTitle: "Software Engineer",
+  jobTitle: site.jobTitle,
+  description: site.description,
+  address: { "@type": "PostalAddress", addressLocality: "Yaoundé", addressCountry: "CM" },
   sameAs: site.socials.map((s) => s.href),
 };
 
@@ -80,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${caveat.variable} antialiased`}
+      className={`${jetbrainsMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

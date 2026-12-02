@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getWriting, writings, formatDate } from "@/lib/data";
+import { getWriting, site, writings, formatDate } from "@/lib/data";
 
 export function generateStaticParams() {
   return writings.items.map((w) => ({ slug: w.slug }));
@@ -12,19 +13,26 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
   const writing = getWriting(slug);
   if (!writing) return { title: "Writing" };
+  const path = `/writings/${writing.slug}`;
   return {
     title: writing.title,
     description: writing.excerpt,
+    alternates: { canonical: path },
     openGraph: {
+      type: "article",
+      siteName: site.name,
+      url: path,
+      images: ["/opengraph-image"],
       title: `${writing.title} · Daniel Kombou`,
       description: writing.excerpt,
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
+      images: ["/opengraph-image"],
       title: `${writing.title} · Daniel Kombou`,
       description: writing.excerpt,
     },

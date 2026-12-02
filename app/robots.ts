@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://danielkombou.dev";
+import { siteUrl as baseUrl } from "@/lib/data";
 
 export default function robots(): MetadataRoute.Robots {
   return {

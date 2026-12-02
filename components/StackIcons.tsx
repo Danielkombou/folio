@@ -5,8 +5,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { StackItem } from "@/lib/data";
 
 const TRACE = "#f97316";
-const DRAW_S = 0.5;
-const HOLD_MS = 520;
+// Timings are ~2x faster than the first version (draw 0.5s -> 0.25s, hold 520ms -> 240ms).
+const DRAW_S = 0.25;
+const HOLD_MS = 240;
 /** Reach-then-plant: quick lift, firm land. */
 const GAIT = [0.4, 0.02, 0.2, 1] as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -453,7 +454,7 @@ export function StackIcons({ items }: { items: StackItem[] }) {
               fill={TRACE}
               initial={{ scale: 0.6, opacity: 0.5 }}
               animate={{ scale: 1, opacity: 0.95 }}
-              transition={{ duration: 0.28, ease: EASE }}
+              transition={{ duration: 0.14, ease: EASE }}
             />
             <motion.path
               key={leg}
@@ -476,7 +477,7 @@ export function StackIcons({ items }: { items: StackItem[] }) {
                 fill={TRACE}
                 initial={{ scale: 0.4, opacity: 0 }}
                 animate={{ scale: [0.4, 1.25, 1], opacity: 1 }}
-                transition={{ duration: 0.38, ease: EASE }}
+                transition={{ duration: 0.2, ease: EASE }}
               />
             )}
           </svg>
@@ -519,7 +520,7 @@ export function StackIcons({ items }: { items: StackItem[] }) {
                   opacity: isShown ? 1 : 0,
                   scale: !isShown ? 0.72 : isActive ? 1.14 : isPlanted ? 1.06 : 1,
                 }}
-                transition={{ duration: 0.45, ease: EASE }}
+                transition={{ duration: 0.22, ease: EASE }}
               >
                 <span
                   className={`grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0 ${

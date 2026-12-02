@@ -1,5 +1,7 @@
 # Daniel Kombou — Portfolio
 
+**Live site: <https://folio-mei.vercel.app>**
+
 Personal portfolio site built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
 
 ## Getting started
@@ -35,13 +37,13 @@ The downloadable CV is [`public/resume.pdf`](public/resume.pdf).
 
 ## Environment
 
-Optional:
+Optional (defaults to the live Vercel URL, so you only need it for a custom domain):
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://danielkombou.dev
+NEXT_PUBLIC_SITE_URL=https://folio-mei.vercel.app
 ```
 
-Used by `sitemap.ts`, `robots.ts`, and metadata (`metadataBase`).
+Used by `sitemap.ts`, `robots.ts`, the Open Graph image, JSON-LD, and metadata (`metadataBase`). Each page sets its own canonical URL.
 
 ## Deploy
 

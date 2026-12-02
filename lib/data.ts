@@ -3,8 +3,21 @@ export type StackItem = {
   color: string;
 };
 
+/**
+ * Canonical origin of the deployed site. Override with NEXT_PUBLIC_SITE_URL
+ * (e.g. when a custom domain is attached). Used by metadata, robots, sitemap
+ * and JSON-LD so they always agree.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://folio-mei.vercel.app"
+).replace(/\/+$/, "");
+
 export const site = {
   name: "Daniel Kombou",
+  /** Single headline used in the page title, hero, JSON-LD and social cards. */
+  jobTitle: "Front-End Software Engineer",
+  description:
+    "Front-End Software Engineer in Yaoundé, Cameroon. I build fast, accessible web apps and ship tools for education across Africa.",
   email: "danielkombou7@gmail.com",
   github: "https://github.com/Danielkombou",
   socials: [
@@ -23,10 +36,12 @@ export type Project = {
   title: string;
   description: string;
   longDescription?: string;
-  href: string;
+  /** Public demo. Leave undefined when there is none; no button is rendered. */
   liveUrl?: string;
+  /** Public repository. Leave undefined for private repos; no button is rendered. */
   githubUrl?: string;
-  image: string;
+  /** Screenshot under /public. Omit to show a typographic tile instead. */
+  image?: string;
   tags?: string[];
   features?: string[];
 };
@@ -36,13 +51,29 @@ export const projects = {
     "I build tools that solve problems I run into as an engineer — each one a chance to ship, learn, and improve.",
   items: [
     {
+      slug: "veni",
+      title: "Veni",
+      description:
+        "Privacy-first bulk certificate generator: upload a template and a names list, export every PDF in your browser.",
+      longDescription:
+        "Veni helps educators, event organizers and institutions generate hundreds of personalized, print-ready certificates in seconds. Upload a template (PNG, JPG or PDF) and a recipient list (CSV, TXT or DOCX), position and format the name, preview the exact result, then export the whole batch as a ZIP. Everything runs in the browser, so attendee names and templates are never uploaded to a server.",
+      liveUrl: "https://veni-swart.vercel.app/",
+      githubUrl: "https://github.com/Danielkombou/veni",
+      image: "/projects/veni.webp",
+      tags: ["Next.js", "TypeScript", "Tailwind", "jsPDF"],
+      features: [
+        "Bulk generation from PNG, JPG or PDF templates, with names from CSV, TXT or DOCX",
+        "Live preview that matches the exported PDF, with position, size and colour controls",
+        "100% client-side: PDF export and ZIP packaging happen in the browser",
+      ],
+    },
+    {
       slug: "readit",
       title: "ReadIt",
       description:
         "Paste long text and listen instantly — a lightweight text-to-speech reader built for focus and speed.",
       longDescription:
         "ReadIt is a simple text-to-speech web app for people who struggle through long posts online. Paste or type text, hit play, and listen at your own pace. It ships with a clean, accessible interface and is designed to grow into summarization and a browser extension for reading any page out loud.",
-      href: "https://read-it-ecru.vercel.app/",
       liveUrl: "https://read-it-ecru.vercel.app/",
       githubUrl: "https://github.com/Danielkombou/ReadIt",
       image: "/projects/readit.png",
@@ -54,19 +85,18 @@ export const projects = {
       ],
     },
     {
-      slug: "certigen",
-      title: "CertiGen",
-      description: "Bulk certificate generation from templates with instant PDF export.",
-      longDescription: "CertiGen streamlines certificate issuance for events, bootcamps, and institutions by enabling template-based bulk generation and instant PDF exports.",
-      href: "https://certigen-swart.vercel.app/",
-      liveUrl: "https://certigen-swart.vercel.app/",
-      githubUrl: "https://github.com/Danielkombou/Academia-Frontend",
-      image: "/projects/certigen.webp",
-      tags: ["React", "PDF", "Node.js"],
+      slug: "orbit",
+      title: "Orbit",
+      description:
+        "An autonomous AI student assistant that turns scattered academic information into actionable plans. In progress.",
+      longDescription:
+        "Orbit is an autonomous AI student assistant that turns scattered academic information into actionable plans. It is a work in progress: a Next.js dashboard and Node.js API gateway on top of a Python agent that can use several LLM providers.",
+      githubUrl: "https://github.com/Danielkombou/orbit",
+      tags: ["TypeScript", "Python", "AI"],
       features: [
-        "Bulk certificate generation from custom templates",
-        "Instant client-side/server-side PDF export",
-        "Streamlined workflow for educational events and hackathons"
+        "Next.js dashboard with a Node.js API gateway",
+        "Python agent that works in a think, act, observe loop",
+        "Pluggable LLM clients (OpenAI, Anthropic, Gemini)",
       ],
     },
     {
@@ -74,9 +104,8 @@ export const projects = {
       title: "AttendX",
       description: "Smart attendance tracking for modern teams and organizations.",
       longDescription: "AttendX is a smart attendance tracking platform designed for modern teams and organizations. It simplifies checking in, tracking hours, and managing presence without burying teams in complicated setup.",
-      href: "https://attend-tichub.vercel.app/",
       liveUrl: "https://attend-tichub.vercel.app/",
-      githubUrl: "https://github.com/Danielkombou",
+      githubUrl: "https://github.com/Danielkombou/qr-attendance-system",
       image: "/projects/attendx.webp",
       tags: ["Next.js", "TypeScript", "Tailwind"],
       features: [
@@ -91,8 +120,6 @@ export const projects = {
       description:
         "Terminal cybersecurity assistant for network scanning, vulnerability assessment, and ethical security testing on Ubuntu.",
       longDescription: "JARVIS is a terminal cybersecurity assistant built in Python on Ubuntu. It provides structured network scanning, vulnerability assessment, and reporting to assist with ethical security testing.",
-      href: "https://github.com/Danielkombou/jarvis",
-      githubUrl: "https://github.com/Danielkombou/jarvis",
       image: "/projects/jarvis.webp",
       tags: ["Python", "Nmap", "Security"],
       features: [
@@ -107,8 +134,6 @@ export const projects = {
       description:
         "B2B waste exchange platform that turns scrap into revenue by connecting traders with specialized recyclers.",
       longDescription: "EcoCleaners is a B2B waste exchange marketplace designed to convert industrial or domestic scrap into economic revenue by connecting waste generators with specialized recyclers.",
-      href: "https://github.com/NebaFavour/v0-waste-exchange-platform",
-      githubUrl: "https://github.com/NebaFavour/v0-waste-exchange-platform",
       image: "/projects/ecocleaners.webp",
       tags: ["Next.js", "Marketplace", "GreenTech"],
       features: [
@@ -122,9 +147,6 @@ export const projects = {
       title: "Dino Run",
       description: "Chrome-dino inspired endless runner built with Python and Pygame.",
       longDescription: "A Python recreation of the classic Chrome Dino endless runner game, built with Pygame to explore game loops, collision detection, and sprite rendering.",
-      href: "https://github.com/Danielkombou",
-      githubUrl: "https://github.com/Danielkombou",
-      image: "/projects/dino-run.svg",
       tags: ["Python", "Pygame"],
       features: [
         "Smooth arcade game loop and gravity mechanics",

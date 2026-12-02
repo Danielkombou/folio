@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ProjectTile } from "@/components/ProjectTile";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getProject, projects } from "@/lib/data";
+import { getProject, projects, site } from "@/lib/data";
 
 export function generateStaticParams() {
   return projects.items.map((p) => ({ slug: p.slug }));
@@ -17,19 +18,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project" };
+  const path = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.description,
+    alternates: { canonical: path },
     openGraph: {
+      type: "website",
+      siteName: site.name,
+      url: path,
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      images: [{ url: project.image }],
+      images: [{ url: project.image ?? "/opengraph-image" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} · Daniel Kombou`,
       description: project.description,
-      images: [project.image],
+      images: [project.image ?? "/opengraph-image"],
     },
   };
 }
@@ -98,14 +104,18 @@ export default async function ProjectDetailPage({
 
       <Reveal delay={0.05}>
         <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted/20">
-          <Image
-            src={project.image}
-            alt={`${project.title} preview`}
-            fill
-            priority
-            sizes="(max-width: 640px) 100vw, 672px"
-            className="object-cover object-top"
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title} preview`}
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, 672px"
+              className="object-cover object-top"
+            />
+          ) : (
+            <ProjectTile title={project.title} />
+          )}
         </div>
       </Reveal>
 

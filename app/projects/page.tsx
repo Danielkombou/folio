@@ -1,12 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProjectList } from "@/components/ProjectList";
 import { projects, site } from "@/lib/data";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Projects",
   description: "Selected work by Daniel Kombou",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Projects · Daniel Kombou",
+    description: "Selected work by Daniel Kombou",
+    url: "/projects",
+    images: ["/opengraph-image"],
+  },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function ProjectsPage() {
