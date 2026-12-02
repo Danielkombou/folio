@@ -85,7 +85,6 @@ export const projects = {
             title: "It started with a real problem",
             paragraphs: [
               "Putting names on certificates by hand is a slow, fiddly job. One template, a long list of people, and too much copying into the same layout again and again. I wanted a tool that could take a template and a names file and turn them into a batch of print-ready PDFs — quickly, without sending anyone's details to a server.",
-              "[Daniel: if you want, name the first event, school, or moment that made this pain real.]",
             ],
           },
           {
@@ -115,7 +114,6 @@ export const projects = {
             paragraphs: [
               "I want Veni to stay useful for the people who already generate certificates in the browser, and to grow into something organisations can actually run. What is coming, from the plan on the repo: sign-up and onboarding, a dashboard, plan selection, and payment through Fapshi for Monthly and Yearly plans, with prices in FCFA. Further out, the same plan points to server-side batch generation, reusable templates, and a history of past batches.",
               "I am not rushing those pieces live until they are ready. The generator you can use today still runs entirely on your machine, and that privacy-first core is staying.",
-              "[Daniel: add anything you want to emphasise about your mindset going forward, or the update you are most excited about.]",
             ],
           },
         ],
