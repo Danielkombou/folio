@@ -237,6 +237,7 @@ export const stack = {
     { name: "VS Code", color: "#007ACC" },
     { name: "Cursor AI", color: "#000000" },
     { name: "OpenCode", color: "#10B981" },
+    { name: "Grok Bot", color: "#000000" },
     { name: "Figma", color: "#F24E1E" },
     { name: "Vercel", color: "#000000" },
     { name: "Netlify", color: "#00C7B7" },
