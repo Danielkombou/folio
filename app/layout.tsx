@@ -63,7 +63,9 @@ const jsonLd = {
   name: site.name,
   url: siteUrl,
   email: site.email,
-  jobTitle: "Software Engineer",
+  jobTitle: site.jobTitle,
+  description: site.description,
+  address: { "@type": "PostalAddress", addressLocality: "Yaoundé", addressCountry: "CM" },
   sameAs: site.socials.map((s) => s.href),
 };
 
