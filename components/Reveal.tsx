@@ -1,7 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
+/**
+ * Subtle scroll reveal (220ms fade + 8px rise).
+ *
+ * - Server HTML is fully visible, so there is no opacity-0 wait and it works
+ *   without JavaScript.
+ * - On mount, only blocks that start below the fold are hidden, and they are
+ *   revealed once they near the viewport. Above-the-fold content is never
+ *   touched, so it paints instantly (good for LCP).
+ * - prefers-reduced-motion: handled in CSS (globals.css) and here by skipping
+ *   the observer entirely.
+ */
 export function Reveal({
   children,
   className,
@@ -11,17 +22,35 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.classList.add("reveal-pending");
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.remove("reveal-pending");
+        el.classList.add("reveal-in");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay }}
+      style={delay ? ({ "--reveal-delay": `${Math.min(delay, 0.2) * 1000}ms` } as React.CSSProperties) : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
