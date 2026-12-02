@@ -1,7 +1,5 @@
 import { MetadataRoute } from "next";
-import { projects, writings } from "@/lib/data";
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://danielkombou.dev";
+import { projects, siteUrl as baseUrl, writings } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectUrls = projects.items.map((p) => ({
