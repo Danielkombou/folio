@@ -3,8 +3,21 @@ export type StackItem = {
   color: string;
 };
 
+/**
+ * Canonical origin of the deployed site. Override with NEXT_PUBLIC_SITE_URL
+ * (e.g. when a custom domain is attached). Used by metadata, robots, sitemap
+ * and JSON-LD so they always agree.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://folio-mei.vercel.app"
+).replace(/\/+$/, "");
+
 export const site = {
   name: "Daniel Kombou",
+  /** Single headline used in the page title, hero, JSON-LD and social cards. */
+  jobTitle: "Front-End Software Engineer",
+  description:
+    "Front-End Software Engineer in Yaoundé, Cameroon. I build fast, accessible web apps and ship tools for education across Africa.",
   email: "danielkombou7@gmail.com",
   github: "https://github.com/Danielkombou",
   socials: [
