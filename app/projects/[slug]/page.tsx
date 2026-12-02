@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ProjectTile } from "@/components/ProjectTile";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getProject, projects } from "@/lib/data";
@@ -98,14 +99,18 @@ export default async function ProjectDetailPage({
 
       <Reveal delay={0.05}>
         <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted/20">
-          <Image
-            src={project.image}
-            alt={`${project.title} preview`}
-            fill
-            priority
-            sizes="(max-width: 640px) 100vw, 672px"
-            className="object-cover object-top"
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title} preview`}
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, 672px"
+              className="object-cover object-top"
+            />
+          ) : (
+            <ProjectTile title={project.title} />
+          )}
         </div>
       </Reveal>
 
