@@ -26,11 +26,13 @@ export async function generateMetadata({
       type: "article",
       siteName: site.name,
       url: path,
+      images: ["/opengraph-image"],
       title: `${writing.title} · Daniel Kombou`,
       description: writing.excerpt,
     },
     twitter: {
       card: "summary_large_image",
+      images: ["/opengraph-image"],
       title: `${writing.title} · Daniel Kombou`,
       description: writing.excerpt,
     },
