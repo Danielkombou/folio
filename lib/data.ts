@@ -119,7 +119,6 @@ export const projects = {
       description:
         "B2B waste exchange platform that turns scrap into revenue by connecting traders with specialized recyclers.",
       longDescription: "EcoCleaners is a B2B waste exchange marketplace designed to convert industrial or domestic scrap into economic revenue by connecting waste generators with specialized recyclers.",
-      githubUrl: "https://github.com/NebaFavour/v0-waste-exchange-platform",
       image: "/projects/ecocleaners.webp",
       tags: ["Next.js", "Marketplace", "GreenTech"],
       features: [
