@@ -51,6 +51,23 @@ export const projects = {
     "I build tools that solve problems I run into as an engineer — each one a chance to ship, learn, and improve.",
   items: [
     {
+      slug: "veni",
+      title: "Veni",
+      description:
+        "Privacy-first bulk certificate generator: upload a template and a names list, export every PDF in your browser.",
+      longDescription:
+        "Veni helps educators, event organizers and institutions generate hundreds of personalized, print-ready certificates in seconds. Upload a template (PNG, JPG or PDF) and a recipient list (CSV, TXT or DOCX), position and format the name, preview the exact result, then export the whole batch as a ZIP. Everything runs in the browser, so attendee names and templates are never uploaded to a server.",
+      liveUrl: "https://veni-swart.vercel.app/",
+      githubUrl: "https://github.com/Danielkombou/veni",
+      image: "/projects/veni.webp",
+      tags: ["Next.js", "TypeScript", "Tailwind", "jsPDF"],
+      features: [
+        "Bulk generation from PNG, JPG or PDF templates, with names from CSV, TXT or DOCX",
+        "Live preview that matches the exported PDF, with position, size and colour controls",
+        "100% client-side: PDF export and ZIP packaging happen in the browser",
+      ],
+    },
+    {
       slug: "readit",
       title: "ReadIt",
       description:
@@ -65,21 +82,6 @@ export const projects = {
         "Paste or enter text and listen with instant playback",
         "Minimal UI focused on accessibility and ease of use",
         "Built to evolve toward summarization and a browser extension",
-      ],
-    },
-    {
-      slug: "certigen",
-      title: "CertiGen",
-      description: "Bulk certificate generation from templates with instant PDF export.",
-      longDescription: "CertiGen streamlines certificate issuance for events, bootcamps, and institutions by enabling template-based bulk generation and instant PDF exports.",
-      liveUrl: "https://certigen-swart.vercel.app/",
-      githubUrl: "https://github.com/Danielkombou/Academia-Frontend",
-      image: "/projects/certigen.webp",
-      tags: ["React", "PDF", "Node.js"],
-      features: [
-        "Bulk certificate generation from custom templates",
-        "Instant client-side/server-side PDF export",
-        "Streamlined workflow for educational events and hackathons"
       ],
     },
     {
