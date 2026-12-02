@@ -132,8 +132,6 @@ export const projects = {
       title: "Dino Run",
       description: "Chrome-dino inspired endless runner built with Python and Pygame.",
       longDescription: "A Python recreation of the classic Chrome Dino endless runner game, built with Pygame to explore game loops, collision detection, and sprite rendering.",
-      githubUrl: "https://github.com/Danielkombou",
-      image: "/projects/dino-run.svg",
       tags: ["Python", "Pygame"],
       features: [
         "Smooth arcade game loop and gravity mechanics",
