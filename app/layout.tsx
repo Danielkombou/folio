@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
-import { Caveat, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { site } from "@/lib/data";
 import "./globals.css";
 
+// One variable font file (latin only) covers every weight used on the site.
+// The fallback stack + automatic size-adjust keep the swap from shifting layout.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
   preload: true,
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500"],
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://danielkombou.dev";
@@ -80,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${caveat.variable} antialiased`}
+      className={`${jetbrainsMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
