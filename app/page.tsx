@@ -1,13 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { StackIcons } from "@/components/StackIcons";
+import { LazyStackIcons } from "@/components/LazyStackIcons";
 import { hero, projects, site, stack, writings, formatDate } from "@/lib/data";
 
 const featured = projects.items.slice(0, 2);
+const veni = projects.items.find((p) => p.slug === "veni");
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `${site.name} · ${site.jobTitle}`,
+    description: site.description,
+    url: "/",
+  },
+};
 
 export default function Home() {
   return (
@@ -18,15 +31,15 @@ export default function Home() {
             I&apos;m Daniel.
           </h1>
           <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">
-            I&apos;m a software engineer building technology that creates opportunities and
+            I&apos;m a Front-End Software Engineer building technology that creates opportunities and
             solves real-world problems. Currently building{" "}
             <a
-              href="https://certigen-swart.vercel.app/"
+              href={veni?.liveUrl ?? veni?.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-2 transition-colors hover:text-foreground/60"
             >
-              CertiGen
+              Veni
             </a>
             .
           </p>
@@ -90,7 +103,7 @@ export default function Home() {
           <p className="mb-4 text-sm leading-relaxed text-muted sm:text-base">
             {stack.description}
           </p>
-          <StackIcons items={stack.items} />
+          <LazyStackIcons items={stack.items} />
         </section>
       </Reveal>
 
@@ -136,9 +149,9 @@ export default function Home() {
 
       <Reveal>
         <section>
-          <h2 className="mb-2 text-base font-medium sm:text-lg">Newsletter</h2>
+          <h2 className="mb-2 text-base font-medium sm:text-lg">Email me</h2>
           <p className="mb-5 text-sm leading-relaxed text-muted sm:text-base">
-            Get new writings and occasional project updates in your inbox.
+            Have a project, an internship, or a question? Leave your address and your email app will open a note to me.
           </p>
           <NewsletterForm />
         </section>
