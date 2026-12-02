@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     title: "Writings · Daniel Kombou",
     description: "Notes on engineering, mentoring, and clarity.",
     url: "/writings",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function WritingsPage() {
