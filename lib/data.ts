@@ -105,7 +105,6 @@ export const projects = {
       description:
         "Terminal cybersecurity assistant for network scanning, vulnerability assessment, and ethical security testing on Ubuntu.",
       longDescription: "JARVIS is a terminal cybersecurity assistant built in Python on Ubuntu. It provides structured network scanning, vulnerability assessment, and reporting to assist with ethical security testing.",
-      githubUrl: "https://github.com/Danielkombou/jarvis",
       image: "/projects/jarvis.webp",
       tags: ["Python", "Nmap", "Security"],
       features: [
