@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     title: "Projects · Daniel Kombou",
     description: "Selected work by Daniel Kombou",
     url: "/projects",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function ProjectsPage() {
