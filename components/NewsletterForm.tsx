@@ -12,9 +12,9 @@ export function NewsletterForm() {
     const trimmed = email.trim();
     if (!trimmed) return;
 
-    const subject = encodeURIComponent("Portfolio newsletter signup");
+    const subject = encodeURIComponent("Hello from your portfolio");
     const body = encodeURIComponent(
-      `Please add me to your writing updates.\n\nEmail: ${trimmed}`,
+      `Hi Daniel,\n\nI found your portfolio and would like to get in touch.\n\nYou can reach me at: ${trimmed}`,
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
@@ -23,7 +23,7 @@ export function NewsletterForm() {
   return (
     <form className="space-y-3 sm:relative sm:space-y-0" onSubmit={onSubmit}>
       <label htmlFor="newsletter-email" className="sr-only">
-        Email address
+        Your email address
       </label>
       <input
         id="newsletter-email"
@@ -40,11 +40,11 @@ export function NewsletterForm() {
         type="submit"
         className="w-full rounded-lg bg-foreground/80 px-4 py-2.5 text-sm text-background transition-colors hover:bg-foreground sm:absolute sm:right-1.5 sm:top-1/2 sm:w-auto sm:-translate-y-1/2"
       >
-        Subscribe
+        Email me
       </button>
       {status === "sent" && (
         <p className="mt-2 text-sm text-muted" role="status">
-          Opening your email client to finish signing up…
+          Opening your email client…
         </p>
       )}
     </form>
