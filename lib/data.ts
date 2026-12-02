@@ -85,6 +85,21 @@ export const projects = {
       ],
     },
     {
+      slug: "orbit",
+      title: "Orbit",
+      description:
+        "An autonomous AI student assistant that turns scattered academic information into actionable plans. In progress.",
+      longDescription:
+        "Orbit is an autonomous AI student assistant that turns scattered academic information into actionable plans. It is a work in progress: a Next.js dashboard and Node.js API gateway on top of a Python agent that can use several LLM providers.",
+      githubUrl: "https://github.com/Danielkombou/orbit",
+      tags: ["TypeScript", "Python", "AI"],
+      features: [
+        "Next.js dashboard with a Node.js API gateway",
+        "Python agent that works in a think, act, observe loop",
+        "Pluggable LLM clients (OpenAI, Anthropic, Gemini)",
+      ],
+    },
+    {
       slug: "attendx",
       title: "AttendX",
       description: "Smart attendance tracking for modern teams and organizations.",
