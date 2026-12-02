@@ -25,10 +25,6 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-.kd-script-l {
-  font-family: var(--font-caveat), "Segoe Script", "Brush Script MT", cursive;
-}
-
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
