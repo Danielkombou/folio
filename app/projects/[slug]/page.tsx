@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ProjectStory } from "@/components/ProjectStory";
 import { ProjectTile } from "@/components/ProjectTile";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -158,6 +159,12 @@ export default async function ProjectDetailPage({
           )}
         </div>
       </Reveal>
+
+      {project.story && (
+        <Reveal delay={0.15}>
+          <ProjectStory story={project.story} />
+        </Reveal>
+      )}
 
       <SiteFooter />
     </main>

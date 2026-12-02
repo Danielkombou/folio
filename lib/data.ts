@@ -31,6 +31,16 @@ export const hero = {
   cta: "Let's talk",
 };
 
+export type ProjectStorySection = {
+  title: string;
+  paragraphs: string[];
+};
+
+export type ProjectStory = {
+  heading: string;
+  sections: ProjectStorySection[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -44,6 +54,8 @@ export type Project = {
   image?: string;
   tags?: string[];
   features?: string[];
+  /** Optional first-person case study, rendered on the project page. */
+  story?: ProjectStory;
 };
 
 export const projects = {
@@ -66,6 +78,46 @@ export const projects = {
         "Live preview that matches the exported PDF, with position, size and colour controls",
         "100% client-side: PDF export and ZIP packaging happen in the browser",
       ],
+      story: {
+        heading: "From CertiGen to Veni",
+        sections: [
+          {
+            title: "It started with a real problem",
+            paragraphs: [
+              "Putting names on certificates by hand is a slow, fiddly job. One template, a long list of people, and too much copying into the same layout again and again. I wanted a tool that could take a template and a names file and turn them into a batch of print-ready PDFs — quickly, without sending anyone's details to a server.",
+            ],
+          },
+          {
+            title: "I shipped an ASAP MVP called CertiGen",
+            paragraphs: [
+              "So I built something small, in React, and I shipped it as soon as it could do the job. On 2 August 2026 I started a Vite, React 19 and TypeScript project, named it CertiGen, and gave it a five-step flow: upload a template, upload a names file, position and format the text, preview the result, then generate and download the batch.",
+              'The first version was deliberately thin. The homepage already said "Generate Certificates in Seconds." I even simplified the data model early on, cutting it down to names only, then added what the flow actually needed — jsPDF and JSZip, and later PDF templates. Name lists from Word documents came in too. It ran in the browser. The theme was purple. By 16 August I had a version I considered ready to publish.',
+            ],
+          },
+          {
+            title: "Then I redesigned it in Next.js, and renamed it Veni",
+            paragraphs: [
+              "In October 2026 I took the next step. The Vite app was ported to Next.js 16 and rebranded. CertiGen became Veni. The rule for that rewrite was simple and strict: the new app had to behave exactly like the React one. Same steps, same file types, same name formatting, same PDF output. The only deliberate exceptions were the name and the design system — including a new green theme.",
+              "The promise on the landing page did not change. You still upload a template, upload a names file, position and format, preview and generate, then download the batch. Templates can be PNG, JPG or PDF. Names can come from CSV, TXT or DOCX. Everything still happens in your browser, so attendee names and templates are never uploaded to a server. You can try it at veni-swart.vercel.app.",
+            ],
+          },
+          {
+            title: "What I learned",
+            paragraphs: [
+              'Ship the smallest thing that removes the pain, then earn a redesign. CertiGen existed to get names onto certificates, not to look like a finished platform. When it was time to move to Next.js, treating the React app as the spec kept me honest. I was not allowed to "improve" the behaviour until parity was proven.',
+              'I also learned that a rebrand is easier when the product promise stays still. The five-step flow and the "generate in seconds" line survived; only the name, the theme and the framework moved.',
+              "And I learned to keep important rules in one place. Veni now has a shared free-tier limit: the Free Pilot plan can generate one certificate, and it still cannot download. That decision lives in the code, so the product and the docs cannot drift apart.",
+            ],
+          },
+          {
+            title: "Where I am taking it",
+            paragraphs: [
+              "I want Veni to stay useful for the people who already generate certificates in the browser, and to grow into something organisations can actually run. What is coming, from the plan on the repo: sign-up and onboarding, a dashboard, plan selection, and payment through Fapshi for Monthly and Yearly plans, with prices in FCFA. Further out, the same plan points to server-side batch generation, reusable templates, and a history of past batches.",
+              "I am not rushing those pieces live until they are ready. The generator you can use today still runs entirely on your machine, and that privacy-first core is staying.",
+            ],
+          },
+        ],
+      },
     },
     {
       slug: "readit",
