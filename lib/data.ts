@@ -63,6 +63,22 @@ export const projects = {
     "I build tools that solve problems I run into as an engineer — each one a chance to ship, learn, and improve.",
   items: [
     {
+      slug: "unpack",
+      title: "Unpack",
+      description:
+        "A platform that helps students discover and claim GitHub Student Developer Pack benefits, with GitHub sign-in.",
+      longDescription:
+        "Unpack helps students discover, filter and keep track of the developer benefits that come with their student status. Students sign in with GitHub, see the offers they are eligible for by category, and mark offers as claimed so nothing gets missed or forgotten.",
+      githubUrl: "https://github.com/Danielkombou/student-pack",
+      image: "/projects/unpack.webp",
+      tags: ["Next.js", "TypeScript", "Tailwind", "Auth.js"],
+      features: [
+        "GitHub-only sign-in through Auth.js",
+        "Offers organised by category, with filters for claimed and not claimed",
+        "Claim tracking so students can see which benefits they have already used",
+      ],
+    },
+    {
       slug: "veni",
       title: "Veni",
       description:
