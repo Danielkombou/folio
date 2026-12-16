@@ -220,3 +220,69 @@ body::before {
     transparent 75%
   );
 }
+/*
+ * Diagonal theme wipe. ThemeProvider starts a View Transition on toggle and
+ * Framer Motion animates --theme-wipe from 0 to 1. The browser snapshots the
+ * old theme (::view-transition-old) and the new one (::view-transition-new);
+ * the new snapshot sits on top and is revealed through a soft diagonal mask
+ * that sweeps from the top-left corner to the bottom-right corner.
+ * --theme-wipe-soft is the width of the feathered edge.
+ */
+html.theme-wipe {
+  --theme-wipe-soft: 22%;
+}
+
+/*
+ * The snapshots only stay on screen while a view-transition animation runs, so
+ * the group holds a no-op animation slightly longer than the Framer Motion wipe.
+ */
+html.theme-wipe::view-transition-group(root) {
+  animation: theme-wipe-hold 1000ms linear both;
+}
+
+@keyframes theme-wipe-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+html.theme-wipe::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-wipe::view-transition-old(root) {
+  z-index: 0;
+}
+
+html.theme-wipe::view-transition-new(root) {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom right,
+    #000 0,
+    #000
+      calc(
+        var(--theme-wipe, 0) * (100% + var(--theme-wipe-soft)) -
+          var(--theme-wipe-soft)
+      ),
+    transparent calc(var(--theme-wipe, 0) * (100% + var(--theme-wipe-soft)))
+  );
+  mask-image: linear-gradient(
+    to bottom right,
+    #000 0,
+    #000
+      calc(
+        var(--theme-wipe, 0) * (100% + var(--theme-wipe-soft)) -
+          var(--theme-wipe-soft)
+      ),
+    transparent calc(var(--theme-wipe, 0) * (100% + var(--theme-wipe-soft)))
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
