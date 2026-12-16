@@ -1,5 +1,7 @@
 # Daniel Kombou — Portfolio
 
+[![My portfolio](docs/portfolio-home.png)](https://www.komboudaniel.me)
+
 **Live site: <https://folio-mei.vercel.app>**
 
 Personal portfolio site built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
