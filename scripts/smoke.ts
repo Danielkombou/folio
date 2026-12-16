@@ -12,7 +12,7 @@ import {
 assert.ok(getProject("veni"), "veni project should exist");
 assert.equal(getProject("certigen"), undefined, "certigen was renamed to veni");
 assert.ok(getWriting("read-your-error-messages"), "writing should exist");
-assert.equal(projects.items[0]?.slug, "veni", "Veni should be the featured project");
+assert.equal(projects.items[0]?.slug, "unpack", "Unpack should be the featured project");
 assert.ok(projects.items.some((p) => p.slug === "readit"), "ReadIt present");
 assert.ok(
   projects.items.every((p) => !p.githubUrl || p.githubUrl.startsWith("https://github.com/Danielkombou/")),

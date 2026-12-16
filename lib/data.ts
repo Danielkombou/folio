@@ -63,6 +63,22 @@ export const projects = {
     "I build tools that solve problems I run into as an engineer — each one a chance to ship, learn, and improve.",
   items: [
     {
+      slug: "unpack",
+      title: "Unpack",
+      description:
+        "A platform that helps students discover and claim GitHub Student Developer Pack benefits, with GitHub sign-in.",
+      longDescription:
+        "Unpack helps students discover, filter and keep track of the developer benefits that come with their student status. Students sign in with GitHub, see the offers they are eligible for by category, and mark offers as claimed so nothing gets missed or forgotten.",
+      githubUrl: "https://github.com/Danielkombou/student-pack",
+      image: "/projects/unpack.webp",
+      tags: ["Next.js", "TypeScript", "Tailwind", "Auth.js"],
+      features: [
+        "GitHub-only sign-in through Auth.js",
+        "Offers organised by category, with filters for claimed and not claimed",
+        "Claim tracking so students can see which benefits they have already used",
+      ],
+    },
+    {
       slug: "veni",
       title: "Veni",
       description:
@@ -266,6 +282,20 @@ export const writings = {
   description:
     "Notes on engineering, mentoring, and the small moments where things finally click.",
   items: [
+    {
+      slug: "why-i-built-unpack",
+      title: "Why I built Unpack",
+      date: "2026-12-16",
+      readTime: "2 min read",
+      excerpt:
+        "The GitHub Student Developer Pack offers overwhelmed me, and I didn't know which to try. Realizing other students likely feel the same is part of why I built Unpack.",
+      content: [
+        "When I looked at the GitHub Student Developer Pack, the offers felt overwhelming. There were so many of them, and I didn't know which ones to try.",
+        "Reflecting on that, I realized other students likely face the same overwhelm. If I couldn't tell which offers to try, many others probably couldn't either.",
+        "That realization is part of why I built Unpack. It helps students discover and claim GitHub Student Developer Pack benefits, with GitHub sign-in.",
+        "Unpack helps students discover, filter and keep track of the developer benefits that come with their student status. Students sign in with GitHub and see the offers they are eligible for, so the benefits feel less overwhelming and easier to make use of.",
+      ],
+    },
     {
       slug: "why-i-built-readit",
       title: "Why I built ReadIt",
