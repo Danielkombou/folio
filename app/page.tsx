@@ -9,7 +9,7 @@ import { LazyStackIcons } from "@/components/LazyStackIcons";
 import { hero, projects, site, stack, writings, formatDate } from "@/lib/data";
 
 const featured = projects.items.slice(0, 2);
-const veni = projects.items.find((p) => p.slug === "veni");
+const unpack = projects.items.find((p) => p.slug === "unpack");
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -34,12 +34,12 @@ export default function Home() {
             I&apos;m a Front-End Software Engineer building technology that creates opportunities and
             solves real-world problems. Currently building{" "}
             <a
-              href={veni?.liveUrl ?? veni?.githubUrl}
+              href={unpack?.liveUrl ?? unpack?.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-2 transition-colors hover:text-foreground/60"
             >
-              Veni
+              Unpack
             </a>
             .
           </p>
